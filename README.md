@@ -1,93 +1,83 @@
-# EcoRide BA
+# EcoRide Maps 
+**Intelligente E-Bike Navigation mit energieoptimierten Routen**
 
+### Projektübersicht
+EcoRide Maps ist eine iOS-App, die speziell für E-Bikes entwickelt wurde.  
+Ziel ist es, Routen nicht nur nach Distanz oder Zeit, sondern auch nach **Energieeffizienz und Fahrkomfort** zu berechnen.  
+Die App zeigt dem Nutzer bis zu vier alternative Wege:
+1. **Akkusparend** – optimiert auf minimalen Energieverbrauch  
+2. **Schnell** – optimiert auf minimale Fahrzeit  
+3. **Kurz** – optimiert auf geringste Distanz  
+4. **Angenehm** – vermeidet starke Steigungen und Offroad-Passagen  
 
+EcoRide Maps funktioniert weitgehend **offline** und speichert Daten DSGVO-konform lokal oder optional über iCloud.
 
-## Getting started
+---
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### Wissenschaftlicher Hintergrund
+Diese Bachelorarbeit untersucht:
+> *Wie genau lassen sich energieoptimierte Routen für E-Bikes vorhersagen?*
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Dazu werden klassische Routing-Algorithmen wie **Dijkstra** und **A\*** mit einem neu entwickelten, **energie-bewussten A\***-Verfahren verglichen.  
+Das Verfahren berücksichtigt:
+- Höhenprofil und Steigung  
+- Wegbeschaffenheit  
+- Gewicht und Leistungsdaten des E-Bikes  
+- Motorunterstützung und Akkuverschleiß  
 
-## Add your files
+Der Fokus liegt auf einem **Energieverbrauchsmodell**, das physikalische Grundlagen (Roll-, Steigungs- und Luftwiderstand) in die Routenplanung integriert.
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+---
 
-```
-cd existing_repo
-git remote add origin https://gitlab.informatik.uni-bremen.de/linhos/ecoride-ba.git
-git branch -M main
-git push -uf origin main
-```
+### Technische Umsetzung
+- **Programmiersprache:** Swift (SwiftUI + Combine)  
+- **Karten:** MapLibre (Offline-Vector-Tiles, OSM-Daten)  
+- **Routing:** Eigenes A*-basiertes System auf lokalem Graph  
+- **Höhendaten:** SRTM / EU-DEM  
+- **Datenhaltung:** Core Data + CloudKit (optional)  
+- **E-Bike-Datenbank:** Lokale JSON/SQLite-Struktur mit Modell-Infos  
+- **Energie-Modell:** Berechnung über physikalische Kräfte (Roll-, Luft-, Steigungswiderstand)
 
-## Integrate with your tools
+---
 
-- [ ] [Set up project integrations](https://gitlab.informatik.uni-bremen.de/linhos/ecoride-ba/-/settings/integrations)
+### Hauptfunktionen
+- Auswahl gängiger E-Bike-Modelle (Datenbank)  
+- Automatische Berechnung der Energieeffizienz pro Route  
+- Akkukalibrierung durch Nutzer (Ausgleich für Verschleiß)  
+- Offline-Nutzung aller Kernfunktionen  
+- DSGVO-konforme Speicherung ohne Drittanbieter  
 
-## Collaborate with your team
+---
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### Wissenschaftlicher Teil (Bachelorarbeit)
+Der schriftliche Teil umfasst:
+- **Ein Logbuch** der Entwicklungsschritte  
+- **Eine mathematische Analyse** des Energieverbrauchsmodells  
+- **Eine algorithmische Evaluation** (A* vs. energie-bewusster A*)  
+- **Eine Diskussion der Ergebnisse** und möglicher Erweiterungen  
 
-## Test and Deploy
+---
 
-Use the built-in continuous integration in GitLab.
+### Geplanter Ablauf (Kurzfassung)
+1. UI & Kartenintegration  
+2. Basisrouting (A*, Dijkstra)  
+3. Energieverbrauchsmodell  
+4. Multi-Kriterien-Routen (Akkusparend / Schnell / Kurz / Angenehm)  
+5. Kalibrierung & Akkuverschleiß-Modell  
+6. Evaluation & Dokumentation  
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+---
 
-***
+### Lizenz & Datenschutz
+- Das Projekt dient ausschließlich **wissenschaftlichen Zwecken** im Rahmen einer Bachelorarbeit.  
+- Alle Daten werden **offline oder via iCloud** gespeichert – keine Übertragung an Dritte.  
+- Kartendaten: © OpenStreetMap contributors, Lizenz ODbL.
 
-# Editing this README
+---
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+### Autor
+**Linus Hoßfeld**  
+Bachelorarbeit im Studiengang **Informatik**  
+Universität Bremen
+Betreuer: Prof. Dr. Sebastian Maneth
+📅 Zeitraum: tbh
