@@ -7,6 +7,6 @@
 import Foundation
 
 public enum BikeType: String, Codable {
-    case pedelec
-    case ebike
+    case pedelec    //Assisted, 27 km/h max.
+    case ebike      //Assisted and auto. Needs registration
 }
