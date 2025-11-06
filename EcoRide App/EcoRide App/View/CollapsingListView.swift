@@ -7,22 +7,82 @@
 import SwiftUI
 
 struct CollapsingListView: View {
+    
+    @EnvironmentObject var bikeStore: BikeStore
+    
     var body: some View {
-            ScrollView {
+            ScrollView (showsIndicators: false){
                 VStack(spacing: 16) {
 
-                    // Sektion 1: "Liste" als HStack-Zeilen
-                    ExpandableSection(title: "Ziele in Reichweite") {
+                    ExpandableSection(title: "Fleet") {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 12) {
-                                ForEach(0..<6) { i in
-                                    VStack {
+                                ForEach(bikeStore.bikes) { bike in
+                                    VStack (spacing: 8) {
                                         Image(systemName: "bicycle")
                                             .font(.largeTitle)
-                                        Text("Ziel \(i+1)")
-                                            .font(.caption)
+                                        Text(bike.name)
+                                            .bold()
                                     }
-                                    .frame(width: 100, height: 100)
+                                    .frame(width: 200, height: 100)
+                                    .background(.thinMaterial)
+                                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                }
+                            }
+                            .padding(.horizontal)
+                            .padding(.vertical, 8)
+                        }
+                    }
+                    
+                    ExpandableSection(title: "Saved Places"){
+                        ScrollView(showsIndicators: false){
+                            ForEach(1...3, id: \.self) {i in //TODO: echte Liste von gespeicherten Orten
+                                HStack (){
+                                    Text("\(i). Destination")
+                                        .bold()
+                                    Spacer()
+                                    Image(systemName: "mappin")
+                                        .font(.largeTitle)
+                                }
+                                .padding(.horizontal)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .frame(height: 75)
+                                .background(.thinMaterial)
+                                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            }
+                        }
+                    }
+                    
+                    ExpandableSection(title: "Recent") {
+                        ScrollView(showsIndicators: false){
+                            ForEach(1...3, id: \.self) {i in //TODO: echte Liste von letzten Orten (max. 5 I guess)
+                                HStack (){
+                                    Text("\(i). Destination")
+                                        .bold()
+                                    Spacer()
+                                    Image(systemName: "clock")
+                                        .font(.largeTitle)
+                                }
+                                .padding(.horizontal)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .frame(height: 75)
+                                .background(.thinMaterial)
+                                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                            }
+                        }
+                    }
+                    
+                    ExpandableSection(title: "Statistics") {
+                        ScrollView(.horizontal, showsIndicators: false){
+                            HStack(spacing: 12) {
+                                ForEach(1...3, id: \.self) { i in
+                                    VStack (spacing: 8) {
+                                        Text("Stat \(i)")
+                                            .bold()
+                                        Image(systemName: "chart.bar")
+                                            .font(.largeTitle)
+                                    }
+                                    .frame(width: 200, height: 100)
                                     .background(.thinMaterial)
                                     .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                                 }

@@ -4,10 +4,12 @@
 //
 //  Created by Linus on 04.11.25.
 //
+//  Handling of the bottom sheet on the main page
 import SwiftUI
 
 struct BottomSheet<Header: View, Content: View>: View {
     @Binding var snap: SheetSnap
+    var onSnapChange: ((SheetSnap) -> Void)? = nil
     let header: () -> Header     // header of sheet
     let content: () -> Content   // content of sheet
 
@@ -15,13 +17,14 @@ struct BottomSheet<Header: View, Content: View>: View {
     @State private var translation: CGFloat = 0
 
     var body: some View {
+        
         GeometryReader { geo in
             let height = geo.size.height
             let currentY = sheetY(for: height)
 
-            VStack(spacing: 0) {
+            VStack(spacing: 8){
                 // Grabber + Header
-                VStack(spacing: 8) {
+                
                     Capsule()
                         .frame(width: 36, height: 5)
                         .opacity(0.2)
@@ -29,9 +32,7 @@ struct BottomSheet<Header: View, Content: View>: View {
                     header()
                         .padding(.horizontal, 12)
                         .padding(.bottom, 6)
-                }
-                .background(.ultraThinMaterial)
-
+                
                 Divider().opacity(0.5)
 
                 //MARK: - Main Content
@@ -40,6 +41,7 @@ struct BottomSheet<Header: View, Content: View>: View {
                     .padding(.top, 12)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                     .contentShape(Rectangle())
+                    
             }
             .frame(width: geo.size.width, height: height * SheetSnap.expanded.rawValue + 24, alignment: .top)
             .background(.thinMaterial)
@@ -54,7 +56,11 @@ struct BottomSheet<Header: View, Content: View>: View {
                     .onChanged { value in translation = value.translation.height }
                     .onEnded { value in
                         let velocity = value.predictedEndTranslation.height
-                        snap = nearestSnap(from: height, drag: translation + velocity * 0.2)
+                        let newSnap = nearestSnap(from: height, drag: translation + velocity * 0.1)
+                        if newSnap != snap {
+                            snap = newSnap
+                            onSnapChange?(newSnap)   // <-- Callback aufrufen, wenn sich die Snap-Position geändert hat
+                        }
                         translation = 0
                     }
             )
@@ -85,25 +91,17 @@ struct BottomSheet<Header: View, Content: View>: View {
             .sorted { $0.1 < $1.1 }
 
         // If enough force is applied, the snap after the next snap is used
-        if drag > 80, let lower = lowerSnap(than: snap) { return lower }
-        if drag < -80, let higher = higherSnap(than: snap) { return higher }
+        if drag > 80, let lower = nextSnap(from: snap, direction: -1) { return lower }
+        if drag < -80, let higher = nextSnap(from: snap, direction: 1) { return higher }
         return candidates.first?.0 ?? snap
     }
+    
 
-    private func lowerSnap(than s: SheetSnap) -> SheetSnap? {
-        switch s {
-        case .expanded: return .peek
-        case .peek:     return .collapsed
-        case .collapsed:return nil
-        }
-    }
-
-    private func higherSnap(than s: SheetSnap) -> SheetSnap? {
-        switch s {
-        case .expanded: return nil
-        case .peek:     return .expanded
-        case .collapsed:return .peek
-        }
+    private func nextSnap(from snap: SheetSnap, direction: Int) -> SheetSnap? {
+        guard let index = SheetSnap.allCases.firstIndex(of: snap) else { return nil }
+        let newIndex = index + direction
+        guard SheetSnap.allCases.indices.contains(newIndex) else { return nil }
+        return SheetSnap.allCases[newIndex]
     }
 }
 

@@ -12,6 +12,7 @@ struct ContentView: View {
     @State private var searchText: String = ""
     @State private var showSettings = false
     @State private var showBikeOverview = false
+    @State private var isSearchFocused = false
 
     var body: some View {
         NavigationStack {
@@ -37,10 +38,19 @@ struct ContentView: View {
                 }
                 .allowsHitTesting(false)
                 
-                BottomSheet(snap: $snap) {
-                    SearchBar(query: $searchText) {
-                        snap = .expanded
+                BottomSheet(snap: $snap, onSnapChange: { newSnap in
+                    if newSnap != .expanded {
+                        isSearchFocused = false   // <-- Fokus deaktivieren, Tastatur schließen
                     }
+                }) {
+                    SearchBar(
+                        query: $searchText,
+                        onFocus: {
+                            snap = .expanded
+                            isSearchFocused = true
+                        },
+                        isFocusedExternally: $isSearchFocused
+                    )
                 } content: {
                     VStack(alignment: .leading, spacing: 16) {
                         ScrollView(.horizontal, showsIndicators: false) {
@@ -58,9 +68,7 @@ struct ContentView: View {
                         }
 
                         CollapsingListView()
-                            .frame(maxHeight: 320)
                     }
-                    .padding(.bottom, 16)
                 }
                 .ignoresSafeArea(.keyboard, edges: .bottom)
             }

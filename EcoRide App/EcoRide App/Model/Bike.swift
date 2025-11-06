@@ -6,7 +6,8 @@
 //
 import Foundation
 
-struct Bike {
+struct Bike: Identifiable {
+    let id = UUID()
     var name : String
     var type : BikeType
     var output : Int //In watt

@@ -9,4 +9,15 @@ import Combine
 
 final class BikeStore: ObservableObject {
     @Published var bikes: [Bike] = []
+    
+    init() {
+        bikes = [
+            Bike (
+                name: "Cowboy Cruiser 4",
+                type: .pedelec,
+                output: 250,
+                batteryWattage: 360
+            )
+        ]
+    }
 }

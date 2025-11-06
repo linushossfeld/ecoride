@@ -14,6 +14,7 @@ struct SearchBar: View {
     var onFocus: (() -> Void)? = nil
 
     @FocusState private var isTextFieldFocused: Bool
+    @Binding var isFocusedExternally: Bool
 
     var body: some View {
         HStack(spacing: 8) {
@@ -25,6 +26,7 @@ struct SearchBar: View {
                 // Sobald Fokus aktiv: Parent kann das Sheet auf .expanded setzen
                 .onChange(of: isTextFieldFocused) { oldValue, newValue in
                     if newValue { onFocus?() }
+                    isFocusedExternally = newValue
                 }
 
             if !query.isEmpty {
@@ -39,6 +41,11 @@ struct SearchBar: View {
         .padding(10)
         .background(.bar)
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .onChange(of: isFocusedExternally) { oldValue, newValue in
+            // Falls der Parent den Fokus auf false setzt -> TextField verliert Fokus
+            if !newValue { isTextFieldFocused = false }
+        }
     }
+    
 }
 
