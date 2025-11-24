@@ -12,6 +12,9 @@ struct SearchBar: View {
 
     /// Wird aufgerufen, sobald das Textfeld fokussiert wird
     var onFocus: (() -> Void)? = nil
+    
+    /// Wird aufgerufen, wenn der User die Suche „abschickt“ (Return/Enter)
+    var onSubmit: (() -> Void)? = nil
 
     @FocusState private var isTextFieldFocused: Bool
     @Binding var isFocusedExternally: Bool
@@ -23,6 +26,9 @@ struct SearchBar: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled(true)
                 .focused($isTextFieldFocused)
+                .onSubmit {
+                    onSubmit?()
+                }
                 // Sobald Fokus aktiv: Parent kann das Sheet auf .expanded setzen
                 .onChange(of: isTextFieldFocused) { oldValue, newValue in
                     if newValue { onFocus?() }
@@ -46,6 +52,6 @@ struct SearchBar: View {
             if !newValue { isTextFieldFocused = false }
         }
     }
-    
 }
+
 

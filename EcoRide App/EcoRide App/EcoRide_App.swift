@@ -10,13 +10,11 @@ import SwiftData
 
 @main
 struct EcoRide_App: App {
-    
-    @StateObject private var bikeStore = BikeStore()
 
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .environmentObject(bikeStore)
         }
+        .modelContainer(for: Bike.self)
     }
 }

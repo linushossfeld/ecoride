@@ -5,10 +5,12 @@
 //  Created by Linus on 03.11.25.
 //
 import SwiftUI
+import SwiftData
 
 struct CollapsingListView: View {
     
-    @EnvironmentObject var bikeStore: BikeStore
+    @Query private var bikes: [Bike]
+    @Query private var places: [Place]
     
     var body: some View {
             ScrollView (showsIndicators: false){
@@ -17,7 +19,7 @@ struct CollapsingListView: View {
                     ExpandableSection(title: "Fleet") {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 12) {
-                                ForEach(bikeStore.bikes) { bike in
+                                ForEach(bikes) { bike in
                                     VStack (spacing: 8) {
                                         Image(systemName: "bicycle")
                                             .font(.largeTitle)
@@ -36,9 +38,9 @@ struct CollapsingListView: View {
                     
                     ExpandableSection(title: "Saved Places"){
                         ScrollView(showsIndicators: false){
-                            ForEach(1...3, id: \.self) {i in //TODO: echte Liste von gespeicherten Orten
+                            ForEach(places) {place in
                                 HStack (){
-                                    Text("\(i). Destination")
+                                    Text(place.name)
                                         .bold()
                                     Spacer()
                                     Image(systemName: "mappin")

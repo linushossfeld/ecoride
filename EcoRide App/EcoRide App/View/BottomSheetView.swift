@@ -107,7 +107,7 @@ struct BottomSheet<Header: View, Content: View>: View {
 
 /// Positions for the sheet to snap
 enum SheetSnap: CGFloat, CaseIterable {
-    case collapsed = 0.1   // only searchbar
+    case collapsed = 0.12   // only searchbar
     case peek      = 0.3   // standard
     case expanded  = 0.8   // full size
 }
