@@ -20,18 +20,13 @@ struct BikeOverview: View {
     @ViewBuilder
     private func bikeRow(for bike: Bike) -> some View {
         Button(action: { self.selectedBike = bike }) {
-            HStack {
+            OverviewRow {
                 Image(systemName: "bicycle")
                     .font(.largeTitle)
-                Spacer()
+            } trailing: {
                 Text(bike.name)
                     .bold()
             }
-            .padding(.horizontal)
-            .frame(height: 64)
-            .frame(maxWidth: .infinity)
-            .background(.thinMaterial)
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
         .padding(.horizontal)
         .buttonStyle(.plain)

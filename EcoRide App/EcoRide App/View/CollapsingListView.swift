@@ -20,15 +20,20 @@ struct CollapsingListView: View {
                         ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 12) {
                                 ForEach(bikes) { bike in
-                                    VStack (spacing: 8) {
-                                        Image(systemName: "bicycle")
-                                            .font(.largeTitle)
-                                        Text(bike.name)
-                                            .bold()
+                                    NavigationLink {
+                                        BikeView(bike: bike)
+                                    } label: {
+                                        VStack (spacing: 8) {
+                                            Image(systemName: "bicycle")
+                                                .font(.largeTitle)
+                                            Text(bike.name)
+                                                .bold()
+                                        }
+                                        .frame(width: 200, height: 100)
+                                        .background(.thinMaterial)
+                                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                                     }
-                                    .frame(width: 200, height: 100)
-                                    .background(.thinMaterial)
-                                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                                    .buttonStyle(.plain)
                                 }
                             }
                             .padding(.horizontal)
@@ -39,18 +44,22 @@ struct CollapsingListView: View {
                     ExpandableSection(title: "Saved Places"){
                         ScrollView(showsIndicators: false){
                             ForEach(places) {place in
-                                HStack (){
-                                    Text(place.name)
-                                        .bold()
-                                    Spacer()
-                                    Image(systemName: "mappin")
-                                        .font(.largeTitle)
+                                NavigationLink {
+                                    //TODO: PlaceView(place: place)
+                                } label: {
+                                    HStack (){
+                                        Text(place.name)
+                                            .bold()
+                                        Spacer()
+                                        Image(systemName: "mappin")
+                                            .font(.largeTitle)
+                                    }
+                                    .padding(.horizontal)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .frame(height: 75)
+                                    .background(.thinMaterial)
+                                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                                 }
-                                .padding(.horizontal)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .frame(height: 75)
-                                .background(.thinMaterial)
-                                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                             }
                         }
                     }

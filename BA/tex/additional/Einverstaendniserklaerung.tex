@@ -1,0 +1,133 @@
+\clearpage
+\begingroup
+\pagestyle{empty}\thispagestyle{empty}
+
+\sffamily
+\fontsize{11}{13}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.12\baselineskip}
+\linespread{1.00}\selectfont
+
+
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlist[itemize]{leftmargin=7mm,itemsep=0pt,topsep=0.4\baselineskip,parsep=0pt}
+\setlist[enumerate]{leftmargin=7.5mm,itemsep=0pt,topsep=0.35\baselineskip,parsep=0pt}
+
+
+\newcommand{\erkcheckbox}{\tikz[baseline=-0.5ex]{\draw[line width=0.35pt] (0,0) rectangle (0.34,0.34);}}
+\newcommand{\erkcheckedbox}{%
+	\tikz[baseline=-0.5ex]{
+		\draw[line width=0.35pt] (0,0) rectangle (0.34,0.34);
+		\draw[line width=0.45pt] (0.05,0.05)--(0.29,0.29);
+		\draw[line width=0.45pt] (0.29,0.05)--(0.05,0.29);
+	}%
+}
+
+\newlength{\erklabelw}
+\newlength{\erkmlabelw}
+\newcommand{\erkheader}{%
+	\noindent
+	\begin{minipage}[t]{0.62\textwidth}
+		\IfFileExists{figures/logo.png}{\includegraphics[height=13mm]{figures/logo.png}}{}\par\vspace{1.5mm}
+		\setlength{\erklabelw}{26mm}%
+		\begin{tabular}{@{}p{\erklabelw}p{\dimexpr\linewidth-\erklabelw-2mm\relax}@{}}
+			
+			Nachname & \textbf{X}\\
+			Vorname  & \textbf{X}\\
+			Matrikelnr. & \textbf{X}\\
+		\end{tabular}
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.54\textwidth}
+		\vspace*{16mm}% 
+\raisebox{8mm}[0pt][0pt]{%
+	\parbox{0.95\linewidth}{% etwas schmaler
+		\scriptsize\textbf{Title}\par
+		{\tiny\itshape english title}%
+	}%
+}
+
+
+		
+		\setlength{\erkmlabelw}{24mm}%
+
+	\end{minipage}
+}
+
+
+\vspace*{-14mm}
+\enlargethispage{24mm}
+
+
+\erkheader
+
+\medskip
+\textbf{A) \quad Eigenständigkeitserklärung}
+
+Ich versichere, dass ich die vorliegende Arbeit selbstständig verfasst und keine anderen als die
+angegebenen Quellen und Hilfsmittel verwendet habe. Alle Teile meiner Arbeit, die wortwörtlich oder
+dem Sinn nach anderen Werken entnommen sind, wurden unter Angabe der Quelle kenntlich
+gemacht. Gleiches gilt auch für Zeichnungen, Skizzen, bildliche Darstellungen sowie für Quellen
+aus dem Internet, dazu zählen auch KI-basierte Anwendungen oder Werkzeuge. Die Arbeit wurde
+in gleicher oder ähnlicher Form noch nicht als Prüfungsleistung eingereicht. Die elektronische
+Fassung der Arbeit stimmt mit der gedruckten Version überein. Mir ist bewusst, dass
+wahrheitswidrige Angaben als Täuschung behandelt werden.
+
+\vspace{1.2mm}
+\erkcheckedbox\;\; Ich habe KI-basierte Anwendungen und/oder Werkzeuge genutzt und diese im
+Anhang „Nutzung KI basierte Anwendungen“ dokumentiert.
+
+\vspace{2mm}
+\textbf{B) \quad Erklärung zur Veröffentlichung von Bachelor- oder Masterarbeiten}
+
+Die Abschlussarbeit wird zwei Jahre nach Studienabschluss dem Archiv der Universität Bremen
+zur dauerhaften Archivierung angeboten. Archiviert werden:
+
+\begin{enumerate}
+  	\item Masterarbeiten mit lokalem oder regionalem Bezug sowie pro Studienfach und Studienjahr 10\,\% aller Abschlussarbeiten
+	\item Bachelorarbeiten des jeweils ersten und letzten Bachelorabschlusses pro Studienfach und Jahr.
+\end{enumerate}
+
+\vspace{1mm}
+\erkcheckbox\;\; Ich bin damit einverstanden, dass meine Abschlussarbeit im Universitätsarchiv für
+wissenschaftliche Zwecke von Dritten eingesehen werden darf.
+
+\vspace{1mm}
+\erkcheckbox\;\; Ich bin damit einverstanden, dass meine Abschlussarbeit nach 30 Jahren (gem.
+\S\,7 Abs.\,2 BremArchivG) im Universitätsarchiv für wissenschaftliche Zwecke von Dritten
+eingesehen werden darf.
+
+\vspace{1mm}
+\erkcheckedbox\;\; Ich bin nicht damit einverstanden, dass meine Abschlussarbeit im
+Universitätsarchiv für wissenschaftliche Zwecke von Dritten eingesehen werden darf.
+
+\vspace{2mm}
+\textbf{C) \quad Einverständniserklärung zur Überprüfung der elektronischen Fassung der Bachelorarbeit / Masterarbeit durch Plagiatssoftware}
+
+Eingereichte Arbeiten können nach \S\,18 des Allgemeinen Teil der Bachelor- bzw. der
+Masterprüfungsordnungen der Universität Bremen mit qualifizierter Software auf
+Plagiatsvorwürfe untersucht werden. Zum Zweck der Überprüfung auf Plagiate erfolgt das
+Hochladen auf den Server der von der Universität Bremen aktuell genutzten Plagiatssoftware.
+
+\vspace{1mm}
+\erkcheckbox\;\; Ich bin damit einverstanden, dass die von mir vorgelegte und verfasste Arbeit zum
+oben genannten Zweck dauerhaft auf dem externen Server der aktuell von der Universität Bremen
+genutzten Plagiatssoftware, in einer institutionseigenen Bibliothek (Zugriff nur durch die
+Universität Bremen), gespeichert wird.
+
+\vspace{1mm}
+\erkcheckedbox\;\; Ich bin nicht damit einverstanden, dass die von mir vorgelegte und verfasste
+Arbeit zum o.\,g. Zweck dauerhaft auf dem externen Server der aktuell von der Universität Bremen
+genutzten Plagiatssoftware, in einer institutionseigenen Bibliothek (Zugriff nur durch die
+Universität Bremen), gespeichert wird.
+
+\vspace{1.5mm}
+Mit meiner Unterschrift versichere ich, dass ich die obenstehenden Erklärungen gelesen und
+verstanden habe und bestätige die Richtigkeit der gemachten Angaben.
+
+\vspace{3mm}
+\noindent \today\hfill\raisebox{-1.0ex}{\IfFileExists{figures/sign_Lennart.jpg}{\includegraphics[height=5mm]{figures/sign_Lennart.jpg}}{}}
+
+
+\endgroup
+\clearpage

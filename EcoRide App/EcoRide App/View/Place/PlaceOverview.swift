@@ -22,18 +22,13 @@ struct PlaceOverview: View {
     @ViewBuilder
     private func placeRow(for place: Place) -> some View {
         Button(action: { self.selectedPlace = place }) {
-            HStack {
-                Image(systemName: "mappin")
-                    .font(.largeTitle)
-                Spacer()
+            OverviewRow {
                 Text(place.name)
                     .bold()
+            } trailing: {
+                Image(systemName: "mappin")
+                    .font(.largeTitle)
             }
-            .padding(.horizontal)
-            .frame(height: 64)
-            .frame(maxWidth: .infinity)
-            .background(.thinMaterial)
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
         .padding(.horizontal)
         .buttonStyle(.plain)
@@ -45,7 +40,7 @@ struct PlaceOverview: View {
             }
         }
         .confirmationDialog(
-            "Delete this bike?",
+            "Delete this place?",
             isPresented: Binding(
                 get: { self.showDeleteConfirmation && self.placeToDelete?.id == place.id },
                 set: { newValue in
@@ -81,6 +76,8 @@ struct PlaceOverview: View {
                     .font(.largeTitle)
                     .bold()
                 Spacer()
+                
+                //TODO: Hier muss AddPlaceView hin
                 NavigationLink {
                     AddBikeView()
                 } label: {

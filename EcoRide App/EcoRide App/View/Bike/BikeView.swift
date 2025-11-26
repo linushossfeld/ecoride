@@ -31,48 +31,47 @@ struct BikeView: View {
      * TODO: View muss Interessanter werden. ggf. mehr Daten ins Model einfügen, die nur hier angezeigt werden
      */
     var body: some View {
-        NavigationStack {
-            
-            VStack(spacing:16){
-                VStack{
-                    Text("\(brand)")
-                        .font(.headline)
-                    Text("\(name)")
-                        .bold()
-                        .font(.largeTitle)
-                }
-                .frame(height: 80)
-                .frame(maxWidth: .infinity)
-                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(style: StrokeStyle(lineWidth: 4)))
-                .padding(.horizontal)
-                
-                HStack(spacing:32){
-                    VStack {
-                        Text("Output")
-                            .font(.headline)
-                        Text("\(output) kW")
-                            .font(.title)
-                    }
-                    .frame(width: 128, height: 128)
-                    .clipShape(Circle())
-                    .overlay(Circle().stroke(style: StrokeStyle(lineWidth: 4)))
-                    
-                    VStack {
-                        Text("Battery")
-                            .font(.headline)
-                        Text("\(batteryWattage) W")
-                            .font(.title)
-                    }
-                    .frame(width: 128, height: 128)
-                    .clipShape(Circle())
-                    .overlay(Circle().stroke(style: StrokeStyle(lineWidth: 4)))
-                }
-                .padding()
+        VStack(spacing: 16) {
+            VStack {
+                Text(brand)
+                    .font(.headline)
+                Text(name)
+                    .bold()
+                    .font(.largeTitle)
             }
+            .frame(height: 80)
+            .frame(maxWidth: .infinity)
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .stroke(style: StrokeStyle(lineWidth: 4))
+            )
+            .padding(.horizontal)
+
+            HStack(spacing: 32) {
+                VStack {
+                    Text("Output")
+                        .font(.headline)
+                    Text("\(output) kW")
+                        .font(.title)
+                }
+                .frame(width: 128, height: 128)
+                .clipShape(Circle())
+                .overlay(Circle().stroke(style: StrokeStyle(lineWidth: 4)))
+
+                VStack {
+                    Text("Battery")
+                        .font(.headline)
+                    Text("\(batteryWattage) W")
+                        .font(.title)
+                }
+                .frame(width: 128, height: 128)
+                .clipShape(Circle())
+                .overlay(Circle().stroke(style: StrokeStyle(lineWidth: 4)))
+            }
+            .padding()
         }
-        .navigationTitle("\(name)")
-        
+        .navigationTitle(name)
     }
 }
 

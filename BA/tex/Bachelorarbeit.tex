@@ -1,0 +1,460 @@
+\documentclass[a4paper,12pt]{article}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%> Packages
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Appearance
+\usepackage{arydshln}
+\usepackage{etoolbox}
+\usepackage{fancyhdr}
+\setlength{\headheight}{13.5pt}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{eurosym}
+\usepackage{chemformula}
+\usepackage{multirow}
+\usepackage{setspace}
+\usepackage{pdfpages}
+\usepackage{subcaption}
+\usepackage{titlesec}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{ragged2e}
+\titleformat{\section}{\LARGE\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\Large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+\usepackage{titletoc}
+\usepackage{xcolor}
+
+% Language
+\usepackage[ngerman]{babel}
+\newcommand{\mht}{\mathsf{MHT}}
+
+% Basic
+\usepackage{breakurl}
+\usepackage[utf8]{inputenc}
+\usepackage{csquotes}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{comment}
+
+% Extensions
+\usepackage[toc]{appendix}
+\usepackage[backend=bibtex,natbib,abbreviate=true,doi=false,style=numeric-comp,giveninits=true,sorting=nyt]{biblatex}
+
+\usepackage[acronym]{glossaries}
+\usepackage{lscape}
+\usepackage{xparse}
+
+% Code
+\usepackage{listings}
+\usepackage{algpseudocodex}
+\usepackage{xcolor}
+\usepackage{pgf-umlcd}
+
+% Math
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{calc}
+\usepackage{eurosym}
+
+% Structural
+\usetikzlibrary{arrows.meta}
+\usepackage[section]{placeins}
+\usepackage{pgfgantt}
+\usepackage{float}
+\usepackage{enumitem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%> Config
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% enlarge page
+\setlength{\textwidth}{16cm}
+\setlength{\linewidth}{\textwidth}
+\setlength{\topmargin}{-0.5cm}
+\setlength{\textheight}{22cm}
+
+\setlength{\evensidemargin}{0cm}
+\setlength{\oddsidemargin}{0cm}
+\setlist[itemize]{noitemsep, topsep=0pt}
+
+% layout
+\newlength{\sectionnumwidth}
+\setlength{\sectionnumwidth}{2.5em}
+\newlength{\subsectionnumwidth}
+\setlength{\subsectionnumwidth}{3.3em}
+\newlength{\subsubsectionnumwidth}
+\setlength{\subsubsectionnumwidth}{4.3em}
+
+% skip between paragraphs
+\setlength{\parskip}{1ex}
+% ... and no indentation at start of a new paragraph
+\setlength{\parindent}{0ex}
+
+\tolerance=2000
+\emergencystretch=10pt
+\hbadness=10000
+\vbadness=10000
+\justifying
+
+% command renewals
+\renewcommand\thesection{\arabic{section}}
+\renewcommand\thesubsection{\arabic{section}.\arabic{subsection}}
+\renewcommand\thesubsubsection{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+
+% new commands
+\newcommand{\headerone}[1]{{\huge \textbf{#1}}}
+\newcommand{\headertwo}[1]{\vspace*{1em}{\Large \textbf{#1}}}
+\newcommand{\headerthree}[1]{\vspace*{1em}{\large \textbf{#1}}}
+
+\NewDocumentCommand{\insidevrsection}{m m o}{%
+  \section{#1}
+  \makebox[\textwidth]{%
+    \begin{tabular}{p{0.49\textwidth}p{0.49\textwidth}}
+      \textit{Erstellt von: #2} &
+      \IfValueT{#3}{\textit{Bearbeitet von: #3}}
+      \IfNoValueT{#3}{\quad}
+    \end{tabular}%
+  }
+}
+
+\NewDocumentCommand{\insidevrsectionheadless}{m m o}{%
+  \section*{#1}
+  \makebox[\textwidth]{%
+    \begin{tabular}{p{0.49\textwidth}p{0.49\textwidth}}
+      \textit{Erstellt von: #2} &
+      \IfValueT{#3}{\textit{Bearbeitet von: #3}}
+      \IfNoValueT{#3}{\quad}
+    \end{tabular}%
+  }
+}
+
+\NewDocumentCommand{\insidevrsubsection}{m m o}{%
+  \subsection{#1}
+  \makebox[\textwidth]{%
+    \begin{tabular}{p{0.49\textwidth}p{0.49\textwidth}}
+      \textit{Erstellt von: #2} &
+      \IfValueT{#3}{\textit{Bearbeitet von: #3}}
+      \IfNoValueT{#3}{\quad}
+    \end{tabular}%
+  }
+}
+
+\NewDocumentCommand{\insidevrsubsectionheadless}{m m o}{%
+  \subsection*{#1}
+  \makebox[\textwidth]{%
+    \begin{tabular}{p{0.49\textwidth}p{0.49\textwidth}}
+      \textit{Erstellt von: #2} &
+      \IfValueT{#3}{\textit{Bearbeitet von: #3}}
+      \IfNoValueT{#3}{\quad}
+    \end{tabular}%
+  }
+}
+
+\NewDocumentCommand{\insidevrsubsubsection}{m m o}{%
+  \subsubsection{#1}
+  \makebox[\textwidth]{%
+    \begin{tabular}{p{0.49\textwidth}p{0.49\textwidth}}
+      \textit{Erstellt von: #2} &
+      \IfValueT{#3}{\textit{Bearbeitet von: #3}}
+      \IfNoValueT{#3}{\quad}
+    \end{tabular}%
+  }
+}
+
+\NewDocumentCommand{\insidevrsubsubsectionheadless}{m m o}{%
+  \subsubsection*{#1}
+  \makebox[\textwidth]{%
+    \begin{tabular}{p{0.49\textwidth}p{0.49\textwidth}}
+      \textit{Erstellt von: #2} &
+      \IfValueT{#3}{\textit{Bearbeitet von: #3}}
+      \IfNoValueT{#3}{\quad}
+    \end{tabular}%
+  }
+}
+
+% HLSL language definition
+\lstdefinelanguage{HLSL}{
+    keywords={
+        struct, class, float, float2, float3, float4, float2x2, float3x3, float4x4, 
+        half, half2, half3, half4, int, int2, int3, int4, bool, bool2, bool3, bool4, 
+        uint, uint2, uint3, uint4, min16float, min10float, min16int, min12int, min16uint,
+        snorm, unorm, cbuffer, return, if, else, for, while, do, switch, case, default, break, continue,
+        void, in, out, inout, static, const, uniform, precise, shared, groupshared, matrix, 
+        RWTexture1D, RWTexture2D, RWTexture3D, RWTexture1DArray, RWTexture2DArray, 
+        Texture1D, Texture1DArray, Texture2D, Texture2DArray, Texture2DMS, Texture2DMSArray,
+        Texture3D, TextureCube, TextureCubeArray, 
+        SamplerState, SamplerComparisonState, BlendState, DepthStencilState, RasterizerState,
+        Buffer, StructuredBuffer, RWBuffer, RWStructuredBuffer, ByteAddressBuffer, RWByteAddressBuffer,
+        AppendStructuredBuffer, ConsumeStructuredBuffer, 
+        register, packoffset, technique, pass, compile, sampler,
+        discard, clip, saturate, lerp, step, smoothstep, normalize, cross, dot, mul
+    },
+    keywordstyle=\color{blue}\bfseries,
+    comment=[l]{//},
+    commentstyle=\color{gray},
+    morecomment=[s]{/*}{*/},
+    string=[b]",
+    stringstyle=\color{red},
+    % Intrinsic functions
+    emph={
+        abs, acos, all, any, asfloat, asin, asint, asuint, atan, atan2, ceil, clamp,
+        cos, cosh, cross, ddx, ddy, degrees, determinant, distance, dot, exp, exp2,
+        faceforward, floor, fmod, frac, frexp, fwidth, isinf, isnan, ldexp, length,
+        lerp, lit, log, log10, log2, max, min, modf, mul, normalize, pow, 
+        radians, reflect, refract, round, rsqrt, saturate, sign, sin, sincos, sinh,
+        smoothstep, sqrt, step, tan, tanh, transpose, trunc,
+        tex1D, tex1Dbias, tex1Dgrad, tex1Dlod, tex1Dproj,
+        tex2D, tex2Dbias, tex2Dgrad, tex2Dlod, tex2Dproj,
+        tex3D, tex3Dbias, tex3Dgrad, tex3Dlod, tex3Dproj,
+        texCUBE, texCUBEbias, texCUBEgrad, texCUBElod, texCUBEproj,
+        Sample, SampleBias, SampleCmp, SampleCmpLevelZero, SampleGrad, SampleLevel,
+        Load, GetDimensions, GetSamplePosition, Gather, GatherRed, GatherGreen, GatherBlue, GatherAlpha
+    },
+    emphstyle=\color{purple}\bfseries,
+    % Semantics
+    emph={[2]
+        SV_Position, SV_Target, SV_Target0, SV_Target1, SV_Target2, SV_Target3,
+        SV_Target4, SV_Target5, SV_Target6, SV_Target7, SV_Depth, SV_DepthGreaterEqual,
+        SV_DepthLessEqual, SV_Coverage, SV_ClipDistance, SV_CullDistance, SV_IsFrontFace,
+        SV_DispatchThreadID, SV_GroupID, SV_GroupIndex, SV_GroupThreadID, SV_VertexID, 
+        SV_InstanceID, SV_PrimitiveID, SV_RenderTargetArrayIndex, SV_ViewportArrayIndex,
+        POSITION, POSITIONT, COLOR, COLOR0, COLOR1, TEXCOORD, TEXCOORD0, TEXCOORD1, TEXCOORD2,
+        TEXCOORD3, TEXCOORD4, TEXCOORD5, TEXCOORD6, TEXCOORD7, NORMAL, TANGENT, BINORMAL, BLENDINDICES,
+        BLENDWEIGHT, PSIZE
+    },
+    emphstyle={[2]\color{teal}\bfseries},
+    % Preprocessor directives
+    emph={[3]
+        \#include, \#define, \#undef, \#if, \#ifdef, \#ifndef, \#else, \#elif, \#endif, \#error, \#pragma
+    },
+    emphstyle={[3]\color{green!60!black}}
+}
+
+
+% Powershell language define
+\lstdefinelanguage{Powershell}{
+    keywords={function, if, else, elseif, foreach, while, do, switch, return, break, continue, try, catch, finally, throw, param, begin, process, end, Write-Host, Write-Output, Write-Error, Write-Warning, Write-Debug, Get-Content, Set-Content, Add-Content, Get-Item, Set-Item, Remove-Item, Get-ChildItem, Invoke-WebRequest, Start-Process, Stop-Process, Get-Process, Get-Service, Start-Service, Stop-Service, Get-Command, Get-Help, Import-Module, Export-ModuleMember},
+    keywordstyle=\color{blue}\bfseries,
+    comment=[l]{\#},
+    commentstyle=\color{gray},
+    string=[b]{"},
+    stringstyle=\color{red},
+    morecomment=[s]{<\#}{\#>},
+    morestring=[b]{'},
+    morestring=[s]{@'}{'@},
+}
+
+% C# Code Highlights
+\lstdefinestyle{cs}{
+    language=[Sharp]C,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue}\bfseries,      % Keywords like public, class, void
+    commentstyle=\color{gray},               % Comments in gray
+    stringstyle=\color{red},                 % Strings in red
+    %numberstyle=\tiny\color{gray},           % Line numbers
+    %numbers=left,                            % Line numbering on the left
+    stepnumber=1,                            % Number every line
+    breaklines=true,                         % Auto line breaking
+    tabsize=4,                               % Tab spacing
+    showspaces=false,                         
+    showstringspaces=false,
+    morekeywords={MonoBehaviour, GameObject, Transform, Vector3, Vector2, Rigidbody, Collider, Debug, Handles, Instantiate, Destroy, SerializeField, private, protected, var,
+    BeatClip, TempoClip, SpawnableType, TimelineClip, ClipBackgroundRegion, SpawnableTypeHelper}, % Unity-specific keywords
+    morecomment=[l][\color{green!50!black}]{//},  % Single-line comments in greenish
+    morecomment=[s][\color{green!50!black}]{/*}{*/}, % Multi-line comments
+    morekeywords={[2]RequireComponent, SerializeField, Header, Range, Tooltip, ContextMenu},  % Unity-specific attributes
+    emph={RequireComponent, SerializeField, Header, Range, Tooltip, ContextMenu},  % Highlight Unity attributes
+    emphstyle=\color{purple}\bfseries,        % Style for Unity attributes (purple and bold)
+}
+
+% HLSL Code Highlights Style
+\lstdefinestyle{hlsl}{
+    language=HLSL,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue}\bfseries,      % Keywords like float, struct, void
+    commentstyle=\color{gray},               % Comments in gray
+    stringstyle=\color{red},                 % Strings in red
+    %numberstyle=\tiny\color{gray},           % Line numbers
+    %numbers=left,                            % Line numbering on the left
+    stepnumber=1,                            % Number every line
+    breaklines=true,                         % Auto line breaking
+    tabsize=4,                               % Tab spacing
+    showspaces=false,                         
+    showstringspaces=false,
+    morecomment=[l][\color{green!50!black}]{//},  % Single-line comments in greenish
+    morecomment=[s][\color{green!50!black}]{/*}{*/}, % Multi-line comments
+    morekeywords={[2]SV_Position, SV_Target, POSITION, TEXCOORD0},  % HLSL semantics
+    emph={SV_Position, SV_Target, POSITION, TEXCOORD0},  % Highlight semantics
+    emphstyle=\color{teal}\bfseries,        % Style for semantics (teal and bold)
+}
+
+% Powershell Code Highlights
+\lstdefinestyle{ps}{
+    language=Powershell,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue}\bfseries,      % Keywords like function, if, else, foreach
+    commentstyle=\color{gray},               % Comments in gray
+    stringstyle=\color{red},                 % Strings in red
+    %numberstyle=\tiny\color{gray},           % Line numbers
+    %numbers=left,                            % Line numbering on the left
+    stepnumber=1,                            % Number every line
+    breaklines=true,                         % Auto line breaking
+    tabsize=4,                               % Tab spacing
+    showspaces=false,                         
+    showstringspaces=false,
+    morekeywords={function, if, else, elseif, foreach, while, do, switch, return, break, continue, try, catch, finally, throw, param, begin, process, end}, % PowerShell-specific keywords
+    morecomment=[l][\color{green!50!black}]{\#},  % Single-line comments in greenish
+    morecomment=[s][\color{green!50!black}]{<\#}{\#>}, % Multi-line comments
+    morekeywords={[2]Write-Host, Write-Output, Write-Error, Write-Warning, Write-Debug, Get-Content, Set-Content, Add-Content, Get-Item, Set-Item, Remove-Item, Get-ChildItem, Invoke-WebRequest, Start-Process, Stop-Process, Get-Process, Get-Service, Start-Service, Stop-Service, Get-Command, Get-Help, Import-Module, Export-ModuleMember},  % PowerShell cmdlets and common functions
+    emph={Write-Host, Write-Output, Write-Error, Write-Warning, Write-Debug, Get-Content, Set-Content, Add-Content, Get-Item, Set-Item, Remove-Item, Get-ChildItem, Invoke-WebRequest, Start-Process, Stop-Process, Get-Process, Get-Service, Start-Service, Stop-Service, Get-Command, Get-Help, Import-Module, Export-ModuleMember},  % Highlight PowerShell cmdlets
+    emphstyle=\color{purple}\bfseries,        % Style for PowerShell cmdlets (purple and bold)
+}
+
+\lstset{style=cs}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%> Glossary Entries
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\makenoidxglossaries
+
+\newglossaryentry{openstreetmaps}{
+	name=Open Street Maps,
+	description={Datenbank für Kartendaten wie z.B. Straßennamen, Höhe, Verkehrszeichen ode Bodenbeschaffenheit}
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%> Akronyme Entries
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newacronym{osm}{OSM}{Open Street Maps}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%> Literature
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\addbibresource{literature.bib}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%> Document
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{hyperref}
+
+% for pdf only
+%\hypersetup{
+%	colorlinks=false,
+%	linkbordercolor={1 0 0},
+%	citebordercolor={0 1 0},
+%	urlbordercolor={1 1 1}
+%}
+
+
+% for print:
+\hypersetup{
+	colorlinks=false,
+	linkbordercolor={1 1 1},
+	citebordercolor={1 1 1},
+	urlbordercolor={1 1 1}
+}
+
+
+\usepackage{cleveref}
+
+
+\begin{document}
+	%\onehalfspacing
+    % Configure header
+
+\renewcommand{\headrule}{%
+	\rule[0.5\baselineskip]{\textwidth}{0.4pt}\vspace{-1.5\baselineskip}
+}
+     
+    \fancyhead{} %clear all fields
+    %\fancyhead[L]{Linus Hoßfeld}
+    \fancyhead[R]{\leftmark}
+
+    % Titlepage
+	\input{additional/titlepage}
+
+    \pagestyle{empty}
+
+	\newpage
+    
+    \input{additional/acknowledgement.tex}
+
+    \newpage
+
+    \input{additional/abstract.tex}
+
+    \newpage
+    
+
+   %  Table of Contents
+   \tableofcontents
+	\addtocontents{toc}{\protect\setlength{\parskip}{0pt}}
+    \newpage
+
+%    % List of Tables
+%    \pagestyle{plain}
+%    \pagenumbering{Roman}
+%    \addcontentsline{toc}{section}{Tabellenverzeichnis}
+%    \listoftables
+%    \newpage
+%
+%    % List of Figures
+%    \addcontentsline{toc}{section}{Abbildungsverzeichnis}
+%    \listoffigures
+%    \newpage
+%
+%    % List of Listings
+%    \addcontentsline{toc}{section}{Quellcodeverzeichnis}
+%    \lstlistoflistings
+%    \newpage
+%
+
+	% Glossary & Akronyme
+	\printnoidxglossary[type=main,title={Glossar},nonumberlist]
+	\printnoidxglossary[type=\acronymtype,title={Akronyme},nonumberlist]
+	\glsaddall[types={main}]
+	\glsaddall[types={\acronymtype}]
+
+	\newpage
+
+    % Content
+    \pagestyle{fancy}
+    \pagenumbering{arabic}
+    \setcounter{page}{5}
+    
+    
+	\input{sections/01_einfuehrung}
+	\input{sections/02_grundlagen}
+	\input{sections/03_analyse}
+	\input{sections/04_architektur}
+	\input{sections/05_entwicklung}
+	\input{sections/06_evaluation}
+	\input{sections/07_implementierung}
+	\input{sections/08_ausblick}
+		
+    % Literature
+    \newpage
+    \pagenumbering{Roman}
+    \setcounter{page}{5}
+    \nocite{*}
+    \addcontentsline{toc}{section}{Literatur}
+   \printbibliography
+    % Appendix
+    \newpage
+    \appendix
+    \pagenumbering{roman}
+
+    \input{sections/anhang.tex}
+    
+    \newpage
+  %  \input{additional/Einverstaendniserklaerung.tex}	
+\end{document}

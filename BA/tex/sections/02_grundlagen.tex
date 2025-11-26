@@ -1,0 +1,69 @@
+\section{Grundlagen}
+
+\subsection{Technik und Definition der Kleinkraftfahrzeuge}
+
+Grundsätzlich wird bei gängigen Elektrokleinstfahrzeugen in 4 Kategorien unterschieden:
+\begin{itemize}
+	\item Pedelec
+	\item S-Pedelec
+	\item E-Bike
+	\item E-Scooter
+\end{itemize}
+Auch wenn manche Begriffe synonym zueinander verwendet werden, unterscheiden sie sich technisch und insbesondere rechtlich. Die einzelnen Typen möchte ich im folgendem kurz erläutern.\\
+Alle rechtlichen Stellungen beziehen sich auf die Europäische Union. Eine internationale Einordnung ist schwierig, da sich die Gesetze in anderen Ländern stark unterscheiden oder es gar keine Gesetzgebung bisher gibt.
+
+\subsubsection{Pedelec}
+
+Pedelecs (Pedal Electric Circle) sind Fahrräder, die eine maximale Motorenleistung von 250W aufweisen dürfen. Ferner dürfen sie gesetzlich nur bis 25 km/h unterstützen, selbst wenn ihr Motor und Akku mehr Leistung bringen könnten. Dies macht sie zu den langsamsten aller vorgestellten Fahrrädern. Ferner ist die Motorenunterstützung nur dann erlaubt, wenn aktiv in die Pedalen getreten wird. Ihr großer Vorteil ist, dass sie rechtlich als Fahrrad gelten und somit alle Vorteile eines Fahrrads genießen. Dazu zählen:
+
+\begin{itemize}
+	\item Keine Helmpflicht
+	\item Nutzung von Fahrradwegen
+	\item Kein Führerschein benötigt
+	\item Keine Zulassung nötig
+\end{itemize}
+
+\subsubsection{S-Pedelec}
+
+S-Pedelec (Speed-Pedal Electric Cycle) sind Pedelecs, die ebenfalls nur Unterstützen solange aktiv getreten wird. Im Gegensatz zu Pedelecs dürfen sie jedoch eine Unterstüzung bis 45 km/h bieten und eine Motorenleistung bis 4000W aufweisen, was sie jedoch auch Versicherungs- und Helmpflichtig macht. Sie müssen bei einer Zulassungstelle angemeldet werden und mit der Versicherungspflicht geht zudem eine Kennzeichenpflicht einher. Ferner dürfen unter keinen Umständen Fahrradwege genutzt werden, auch dann nicht, wenn diese für Mofas (Motorisiertes Fahrrad) freigeben sind. Durch diese Stellung geht auch die Anforderung an einen Führerschein der Klasse AM oder B einher. Obwohl der Führerschein der Klasse AM bereits im Alter von 15 Jahren erwerbbar ist, dürfen S-Pedelecs erst ab einem Alter von 16 Jahren gefahren werden.
+
+\subsubsection{E-Bike}
+
+Bei den sogenannten E-Bikes (Electric-Bikes) wird es schon ein wenig komplizierter. Der eigentliche Unterschied zu den Pedelecs besteht in der Aktivierung der Motorenunterstützung. Während Pedelecs nur beim aktiven Treten unterstützen, dürfen E-Bikes auch durch das reine Drücken eines Knopfes oder Bedienen eines Hebels den Motor aktivieren, wodurch sie theoretisch komplett ohne das Treten von Pedalen gefahren weden können. Durch diese Eigenschaft gelten sie Grundsätzlich als Mofa, wodurch sie Versicherungspflichtig, Führerscheinpflichtig und Kennzeichenpflichtig sind. Im Gegensatz zu Pedelecs gibt es E-Bikes jedoch in 3 Klassen:
+
+\begin{itemize}
+	\item Leichtmofa (20 km/h)
+	\item Mofa (25 km/h)
+	\item Kleinkraftfahrzeug (45 km/h)
+\end{itemize} 
+
+Rechtlich sind Leichtmofas und Mofas gleichgestellt, wodurch ich sie hier unter dem Begriff Mofa zusammenfassen werde. E-Bikes der Mofa Klasse haben keine Helmfplicht, sind ab 15 Jahren freigegeben und benötigen lediglich einen Mofa-Führerschein. Sie dürfen zudem alle Fahrradwege nutzen, die auch für andere Mofas freigegeben sind. E-Bikes der Kleinkraftfahrzeug-Klasse dürfen erst ab 16 Jahren geführt werden, haben eine Helmpflicht und benötigen einen Führerschein der Klasse AM oder B. Sie dürfen wie S-Pedelecs unter keinen Umständen Fahrradwege nutzen. E-Bikes der Kleinkraftfahrzeug-Klasse müssen zudem angemeldet und zugelassen werden.
+
+\subsubsection{E-Scooter}
+
+E-Scooter sind in dieser Betrachtung das einzige Kleinstfahrzeug, welches nicht der Fahrrad-Klasse angehört, auch wenn die Regelungen denen der Fahrräder ähnlich sind. E-Scooter dürfen überall dort fahren, wo auch Fahrräder fahren dürfen und haben keine Helmpflicht. Im Gegensatz zu Fahrrädern besteht jedoch eine Versicherungspflicht und somit auch Kennzeichenpflicht. Sie dürfen zudem erst ab einem Alter von 14 Jahren geführt werden. Weitere rechtliche Einschränkungen werden diskutiert (stand Dezember 2025). Durch die relative Neuheit der E-Scooter sind die Regelungen in der Europäischen Union zum Teil noch divergent.
+
+\subsection{Routing Algorithmen}
+
+Die App soll insgesamt 3 verschiedene Routing-Algorithmen anbieten. Im folgenden möchte ich einen groben Einblick in die grundlegende Funktionsweise der Algorithmen bieten.
+
+\subsubsection{A*}
+Der A*-Algorithmus ist der wohl bekannteste und meist genutzteste Routing-Algorithmus der Welt. Er nutzt das Prinzip des Dijkstra-Algorithmus, nur dass er noch eine Heuristik, also die minimale Distanz die noch bis zum Ziel zurückgelegt werden muss, einbezieht. \\
+Bei diesem Algorithmus wird eine Priority Queue als Speicher genutzt, also eine Warteschlange, die nicht nach dem FIFO-Prinzip arbeitet, sondern jene Elemente als ersten Entfernt, die die höchste Priorität haben. Zu beginn bekommt der Startknoten $S$ eine Distanz von 0 und alle anderen Knoten eine Distanz von $\infty$. Als nächstes werden die Nachbarn des Startknoten betrachtet. Ihre Distanz wird nun auf die Kosten der Kante zwischen $S$ und Nachbar gesetzt und ihnen wird als Vorgänger der Startknoten eingetragen. Wenn der Nachbar weitere Nachbarn hat, wird er in die Queue eingereiht. Dies wird mit jedem Nachbarn vom $S$ gemacht, bis dieser keine Nachbarn mehr hat und als fertig markiert wird. Jetzt wird der Knoten aus der Queue entnommen, der den geringsten Prioritätswert hat. Dieser Wert berechnet sich durch: $p(v) = c(v) + h(v)$, wobei $c$ die Kosten des Knotens und $h$ die Heuristik, also die geschätzte minimale Restdistanz zum Ziel ist. Der neue Knoten wird nun auch auf seine Nachbarn überprüft. Wenn einer der Nachbarn bereits Kosten zugewiesen bekommen hat, er nach der neuen Überprüfung aber geringere Kosten hätte, werden seine Kosten sowie sein Vorgänger aktualisiert. Dieser Vorgang wird solange wiederholt, bis der Zielknoten als erledigt markiert wird und seine geringsten Kosten gefunden wurden. \\
+Durch das Einbeziehen der Heuristik werden jene Knoten nicht durchsucht, durch denen sich die Heuristik stark erhöhen würde, da mit einer höheren Heuristik eine geringere Priorität in der Queue einhergeht.
+\subsubsection{Most Efficient}
+Dies ist der Algorithmus auf welchen diese Arbeit baut. Er basiert grundsätzlich auf dem Prinzip des A*-Algorithmus, allerdings soll die Prioritätswert ebenfalls Ampeln, Steigung und Wege mit starker Reibung, wie z.B. Feldwege oder Schotter, einbeziehen. Diese sollen je nach Fall die Priorität erheblich verringern oder Erhöhen. Ein Pfad mit vielen Ampeln soll z.B. die Priorität stark verringern, da häufiges Anfahren sehr ineffizient ist. Gleiches gilt für starke Höhenunterschiede.
+
+\subsubsection{Prettiest Path}
+Dieser Algorithmus soll ein "Quality of Life" Algorithmus sein und als Vergleichswert für Radtouren dienen, die nicht rein auf Geschwindigkeit ausgelegt sind. Dabei funktioniert er genau wie A*, nimmt aber überall dort Umwege, wo "schöne" Wege verfügbar sind. Dazu zählen z.B. Wege durch Parks oder an Seen.
+
+\subsection{Swift als native Sprache}
+Ich habe mich bei der App für eine native iOS-Entwicklung mit der Apple eigenen Sprache Swift entschieden. Dies bietetet mehrere Vorteile. Nativ entwickelte Apps fügen sich in der Regel deutlich reibungsloser in das Systemdesign ein, was einen einheitlichen Look erzeugt. Ein weiterer Vorteil ist die geringe Anzahl an Geräten die bedient werden muss. Während bei Multi-Plattform Sprachen eine große Bandbreite an unterschiedlicher Hardware und deren Anforderungen berücksichtigt werden muss, reicht es bei Swift nur ein Gerät zu testen, da alle anderen Anpassungen automatisch von Swift übernommen werden. Dies erleichtert es mir um einiges mich nur auf die Entwicklung der App und des Algorithmus zu konzentrieren, statt viel Zeit in Portierung oder Anpassung für andere Geräte zu verbrauchen. Nicht zu vergessen ist auch die deutlich bessere Performance von nativ entwickelten Apps. Im Fall der iOS-Entwicklung habe ich zudem die Möglichkeit relativ einfach im Nachinein exklusive Funktionen von Apple wie z.B. iCloud oder die neue On-Device-KI zu implementieren, auch wenn dies im reinen Entwurf für diese Arbeit nicht vorgesehen ist.
+
+\subsection{Frameworks}
+Apple bietet mit ihren "Kits" eine große Bandbreite an Frameworks, die eine sonst aufwendige Implementierung stark vereinfachen. So wird für alles, was sich nur auf die Karte, Ortung oder Suche von Orten bezieht Apple's MapKit genutzt. Dies bietet nicht nur fertige Karten-Funktionen im System-Design, sondern ermöglicht auch eine On-Device Nutzung mancher Funktionen, sofern eine Datenquelle vorhanden ist. \\
+Als Datenquelle wird OSM genutzt. Dabei handelt es sich um die größte und meistgenutzte Datenquelle überhaupt und es erlaubt Zugriff auf nützliche Informationen wie z.B. Höhen, Beschaffenheit und Verkehrsanlagen, welche für die Berechnung von Steigung und Reibung genutzt werden können und damit optimal für meine App ist.\\
+Für den Zugriff auf diese Daten stellt OSM neben der Main API, auch die Overpass API. Diese bietet einen schnellen Zugriff auf einen kleinen Teil der OSM-Datenbank. Dies ist für die App besonders nützlich, da in den meisten Fällen nicht weltweite Routen berechnet werden und die App somit sowieso nur einen kleinen Teil der Daten braucht. Diesen kleinen Teil kann die Overpass API effizienter bereitstellen, als die Main API.
+
+\subsection{SwiftUI \& SwiftData}
+Swift unterstützt sowohl Apple's alte Frameworks UIKit und CoreData, als auch die neueren Varianten SwiftUI und SwiftData. Während die alten Frameworks den Vorteil haben, dass für sie eine größere Datenbank an Wissen und Dokumentation existiert, sind die neueren Frameworks performanter und Zukunftssicherer. Da ein zukünftiger Ausbau der App nicht auszuschließen und die neuen Frameworks immer mehr zum Standard werden, habe ich mich für die neuen Frameworks entschieden.
