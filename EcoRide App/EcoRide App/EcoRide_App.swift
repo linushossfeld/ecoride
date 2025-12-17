@@ -10,11 +10,14 @@ import SwiftData
 
 @main
 struct EcoRide_App: App {
+    @StateObject private var locationService = LocationService()
 
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(locationService)
         }
         .modelContainer(for: Bike.self)
+        .modelContainer(for: Place.self)
     }
 }

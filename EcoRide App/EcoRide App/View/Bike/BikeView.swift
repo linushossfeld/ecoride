@@ -8,34 +8,18 @@ import SwiftUI
 
 struct BikeView: View {
     
-    @Environment(\.modelContext) private var context
-    
-    @State private var name: String
-    @State private var type: BikeType
-    @State private var output: Int
-    @State private var batteryWattage: Int
-    @State private var brand: String
-    
+    let bike: Bike
+
     init(bike: Bike) {
         self.bike = bike
-        // Initialize @State backing storage from non-optional bike
-        _name = State(initialValue: bike.name)
-        _type = State(initialValue: bike.type)
-        _output = State(initialValue: Int(bike.output))
-        _batteryWattage = State(initialValue: Int(bike.batteryCapacityWh))
-        _brand = State(initialValue: bike.brand)
     }
-    
-    private var bike: Bike
-    /*
-     * TODO: View muss Interessanter werden. ggf. mehr Daten ins Model einfügen, die nur hier angezeigt werden
-     */
+
     var body: some View {
         VStack(spacing: 16) {
             VStack {
-                Text(brand)
+                Text(bike.brand)
                     .font(.headline)
-                Text(name)
+                Text(bike.name)
                     .bold()
                     .font(.largeTitle)
             }
@@ -44,44 +28,123 @@ struct BikeView: View {
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .stroke(style: StrokeStyle(lineWidth: 4))
+                    .stroke(style: StrokeStyle(lineWidth: 2))
             )
-            .padding(.horizontal)
-
-            HStack(spacing: 32) {
-                VStack {
-                    Text("Output")
-                        .font(.headline)
-                    Text("\(output) kW")
-                        .font(.title)
-                }
-                .frame(width: 128, height: 128)
-                .clipShape(Circle())
-                .overlay(Circle().stroke(style: StrokeStyle(lineWidth: 4)))
-
-                VStack {
-                    Text("Battery")
-                        .font(.headline)
-                    Text("\(batteryWattage) W")
-                        .font(.title)
-                }
-                .frame(width: 128, height: 128)
-                .clipShape(Circle())
-                .overlay(Circle().stroke(style: StrokeStyle(lineWidth: 4)))
+            
+            //MARK: - General
+            HStack(spacing: 8) {
+                
+                Image(systemName: "helmet.fill")
+                    .imageScale(.large)
+                Divider()
+                StatView(name: "Weight", value: bike.weight, unit: "kg")
+                Divider()
+                StatView(name: "Wheel Radius", value: bike.wheelRadius, unit: "mm")
+                Divider()
+                StatView(name: "Wheel Width", value: bike.wheelWidth, unit: "mm")
+                
             }
-            .padding()
+            .padding(.horizontal,8)
+            .frame(height: 96)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .stroke(style: StrokeStyle(lineWidth: 2))
+            )
+            
+            //MARK: - Battery
+            HStack(spacing: 8) {
+                
+                Image(systemName: "battery.100percent")
+                    .imageScale(.large)
+                Divider()
+                StatView(name: "Capacity", value: Double(bike.batteryCapacityWh), unit: "Wh")
+                Divider()
+                StatView(name: "Voltage", value: Double(bike.batteryVolt), unit: "V")
+                Divider()
+                StatView(name: "Amperage", value: bike.batteryAmpH, unit: "Ah")
+                
+            }
+            .padding(.horizontal,8)
+            .frame(height: 96)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .stroke(style: StrokeStyle(lineWidth: 2))
+            )
+            
+            //MARK: - Motor
+            
+            HStack(spacing: 8) {
+                
+                Image(systemName: "bolt.fill")
+                    .imageScale(.large)
+                Divider()
+                StatView(name: "Motor Output", value: Double(bike.motorWatt), unit: "W")
+                Divider()
+                StatView(name: "Motor Voltage", value: Double(bike.motorVolt), unit: "V")
+                Divider()
+                StatView(name: "Torque", value: Double(bike.torque), unit: "nm")
+                
+            }
+            .padding(.horizontal,8)
+            .frame(height: 96)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .stroke(style: StrokeStyle(lineWidth: 2))
+            )
+            
+            Spacer()
+            
         }
-        .navigationTitle(name)
+        .navigationTitle(bike.name)
+        .padding(.horizontal)
+        .padding(.vertical, 32)
+        
+        
+    }
+    
+}
+
+//MARK: - View Helper
+
+struct StatView: View {
+    
+    let name : String
+    let value : Double
+    let unit : String
+    
+    var body: some View {
+        VStack {
+            Text(name)
+                .bold()
+            Text("\(value)" + " " + unit)
+                
+        }
+        
     }
 }
 
 #Preview {
-    let bike = Bike (
-        name: "Cruiser 4",
-        brand: "Cowboy",
+    let dummyBike = Bike(
+        name: "City Commuter",
+        brand: "EcoRide",
         type: .pedelec,
-        output: 250,
-        batteryCapacityWh: 480)
+        weight: 22.5,
+        wheelRadius: 350,
+        wheelWidth: 45,
+        motorVolt: 36,
+        motorWatt: 250,
+        torque: 45,
+        batteryCapacityWh: 504,
+        batteryVolt: 36
+    )
     
-    BikeView(bike: bike)
+        BikeView(bike: dummyBike)
+    
 }
+

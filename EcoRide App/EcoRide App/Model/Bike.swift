@@ -9,53 +9,68 @@ import Foundation
 
 @Model
 final class Bike {
+    // MARK: - Basic
     var name: String
     var brand: String
     var type: BikeType
-    
-    /// Motorleistung in Watt
-    var output: Int
-    
-    /// Akkukapazität in Wh
+
+    // MARK: - Technical
+    var weight: Double               // kg
+    var wheelRadius: Double          // mm oder Zoll – je nach App-Definition
+    var wheelWidth: Double           // mm
+
+    // MARK: - Motor
+    var motorVolt: Int
+    var motorWatt: Int               // Nennleistung
+    var torque: Int
+
+    // MARK: - Battery
     var batteryCapacityWh: Int
-    
-    /// Geschätzter Akku-Gesundheitszustand (0–100 %)
-    var batteryHealthPercent: Double
-    
-    /// Gesamtkilometer, die mit diesem Bike gefahren wurden
-    var totalDistanceKm: Double
-    
-    /// Zeitpunkt der Erstellung (für Historie)
-    var createdAt: Date
-    var updatedAt: Date
-    
+    var batteryVolt: Int
+
+    /// Automatische Berechnung der Kapazität in Wh.
+    var batteryAmpH: Double {
+        Double(batteryCapacityWh/batteryVolt)
+    }
+
+    // MARK: - Init
     init(
         name: String,
         brand: String,
         type: BikeType,
-        output: Int,
+
+        weight: Double,
+        wheelRadius: Double,
+        wheelWidth: Double,
+
+        motorVolt: Int,
+        motorWatt: Int,
+        torque: Int,
+
         batteryCapacityWh: Int,
-        batteryHealthPercent: Double = 100,
-        totalDistanceKm: Double = 0,
-        createdAt: Date = .now,
-        updatedAt: Date = .now
+        batteryVolt: Int
     ) {
         self.name = name
         self.brand = brand
         self.type = type
-        self.output = output
+
+        self.weight = weight
+        self.wheelRadius = wheelRadius
+        self.wheelWidth = wheelWidth
+
+        self.motorVolt = motorVolt
+        self.motorWatt = motorWatt
+        self.torque = torque
+
         self.batteryCapacityWh = batteryCapacityWh
-        self.batteryHealthPercent = batteryHealthPercent
-        self.totalDistanceKm = totalDistanceKm
-        self.createdAt = createdAt
-        self.updatedAt = updatedAt
+        self.batteryVolt = batteryVolt
     }
 }
 
 enum BikeType: String, CaseIterable, Codable {
     case pedelec
     case ebike
-    
+
     var displayName: String {
         switch self {
         case .pedelec: return "Pedelec"

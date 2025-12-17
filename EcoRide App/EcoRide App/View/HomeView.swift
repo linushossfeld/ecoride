@@ -1,9 +1,3 @@
-//
-//  HomeView.swift
-//  EcoRide App
-//
-//  Created by Linus on 26.11.25.
-//
 import SwiftUI
 import MapKit
 
@@ -13,14 +7,19 @@ struct HomeView: View {
     @Binding var showBikeOverview: Bool
     @Binding var showPlaceOverview: Bool
 
-    // ViewModel hält Map-, Sheet- und Suchzustand
+    // Service für Sheet, Suche und Routing
     @StateObject private var viewModel = HomeViewService()
+
+    // Standort aus Environment
+    @EnvironmentObject private var locationService: LocationService
+    
 
     var body: some View {
         ZStack(alignment: .bottom) {
             MapView(
                 cameraPosition: $viewModel.cameraPosition,
-                selectedPlaceCoordinate: $viewModel.selectedPlaceCoordinate
+                selectedPlaceCoordinate: $viewModel.selectedPlaceCoordinate,
+                routePolyline: viewModel.currentRoute?.polyline
             )
             .ignoresSafeArea()
 
@@ -57,7 +56,8 @@ struct HomeView: View {
             .ignoresSafeArea(.keyboard, edges: .bottom)
         }
         .task {
-            viewModel.onAppear()
+            // Hier einmalig nach Erlaubnis fragen
+            locationService.requestWhenInUseAuthorization()
         }
         .onChange(of: viewModel.searchText) { _, newValue in
             viewModel.onChangeSearchText(newValue)
@@ -71,9 +71,16 @@ private extension HomeView {
     var actionButtonsRow: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 10) {
+                
+                
                 PrimaryActionButton(title: "Route") {
-                    // TODO: Routing starten
+                    guard let start = locationService.currentLocation else {
+                        print("Keine User-Location verfügbar – Routing kann nicht gestartet werden.")
+                        return
+                    }
+                    viewModel.startRoute(from: start)
                 }
+                
                 SecondaryActionButton(title: "Bikes", icon: "bicycle") {
                     showBikeOverview = true
                 }
@@ -116,4 +123,3 @@ private extension HomeView {
         }
     }
 }
-

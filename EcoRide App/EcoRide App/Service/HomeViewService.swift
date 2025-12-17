@@ -5,42 +5,38 @@
 //  Created by Linus on 26.11.25.
 //
 
-import SwiftUI
 import Foundation
+import SwiftUI
 import MapKit
 import Combine
 
 final class HomeViewService: ObservableObject {
     @Published var snap: SheetSnap = .peek
-    @Published var searchText: String = ""
-    @Published var isSearchFocused: Bool = false
-    @Published var cameraPosition: MapCameraPosition = .userLocation(fallback: .automatic)
-    @Published var selectedPlaceCoordinate: CLLocationCoordinate2D?
-    @Published private(set) var suggestions: [MKLocalSearchCompletion] = []
+        @Published var searchText: String = ""
+        @Published var isSearchFocused: Bool = false
+        @Published var cameraPosition: MapCameraPosition = .userLocation(fallback: .automatic)
+        @Published var selectedPlaceCoordinate: CLLocationCoordinate2D?
+        @Published private(set) var suggestions: [MKLocalSearchCompletion] = []
+        @Published var currentRoute: RoutePlanningResult?      // <--- WICHTIG
 
-    private let searchService = SearchService()
-    private let locationService = LocationService()
-    private var cancellables = Set<AnyCancellable>()
+        private let searchService = SearchService()
+        private let settingsStore = SettingsStore()
+        private lazy var routePlanner = RoutePlannerService(settingsStore: settingsStore)
 
-    init() {
-        // SearchService-Suggestions in ViewModel spiegeln
-        searchService.$suggestions
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] newSuggestions in
-                self?.suggestions = newSuggestions
-            }
-            .store(in: &cancellables)
-    }
+        private var cancellables = Set<AnyCancellable>()
 
-    var hasSuggestions: Bool {
-        isSearchFocused && !searchText.isEmpty && !suggestions.isEmpty
-    }
+        init() {
+            searchService.$suggestions
+                .receive(on: DispatchQueue.main)
+                .sink { [weak self] newSuggestions in
+                    self?.suggestions = newSuggestions
+                }
+                .store(in: &cancellables)
+        }
 
-    // MARK: - Lifecycle
-
-    func onAppear() {
-        locationService.requestWhenInUseAuthorization()
-    }
+        var hasSuggestions: Bool {
+            isSearchFocused && !searchText.isEmpty && !suggestions.isEmpty
+        }
 
     // MARK: - Suche
 
@@ -84,7 +80,7 @@ final class HomeViewService: ObservableObject {
                 self.updateMapForDestination(coordinate: coordinate)
                 self.clearSuggestions()
                 self.isSearchFocused = false
-                self.snap = .peek   // oder .collapsed – je nach UX-Wunsch
+                self.snap = .peek
             }
         }
     }
@@ -115,12 +111,38 @@ final class HomeViewService: ObservableObject {
         }
     }
 
+    // MARK: - Routing
+
+    func startRoute(from start: CLLocationCoordinate2D) {
+            guard let destination = selectedPlaceCoordinate else {
+                print("Kein Ziel für Routing gesetzt.")
+                return
+            }
+
+            routePlanner.calculateRoute(from: start, to: destination) { [weak self] result in
+                switch result {
+                case .success(let planningResult):
+                    DispatchQueue.main.async {
+                        print("ROUTE DEBUG: polyline points = \(planningResult.polyline.pointCount), distance = \(planningResult.distance)")
+                        self?.currentRoute = planningResult
+
+                        let rect = planningResult.polyline.boundingMapRect
+                        let region = MKCoordinateRegion(rect)
+                        self?.cameraPosition = MapCameraPosition.region(region)
+                    }
+                case .failure(let error):
+                    print("Route planning error:", error.localizedDescription)
+                }
+            }
+        }
+
     // MARK: - Map-Update
 
     private func updateMapForDestination(coordinate: CLLocationCoordinate2D) {
         selectedPlaceCoordinate = coordinate
         let span = MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
         let region = MKCoordinateRegion(center: coordinate, span: span)
-        cameraPosition = .region(region)
+        cameraPosition = MapCameraPosition.region(region)
     }
+    
 }
