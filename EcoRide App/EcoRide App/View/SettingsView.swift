@@ -9,25 +9,12 @@ import SwiftData
 
 struct SettingsView: View {
     
-    @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    
+    @EnvironmentObject var userStore: UserStore
     
     @StateObject private var settings = SettingsStore()
     
-    let user: User
-    
-    @State private var name: String
-    @State private var heightText: String
-    @State private var weightText: String
-    @State private var level: ExperienceLevel
-    
-    init(user: User){
-        self.user = user
-        _name = State(initialValue: user.name)
-        _heightText = State(initialValue: String(user.height))
-        _weightText = State(initialValue: String(user.weight))
-        _level = State(initialValue: user.level)
-    }
 
     var body: some View {
         NavigationStack {
@@ -49,12 +36,12 @@ struct SettingsView: View {
                 }
                 
                 Section("User") {
-                    TextField("Name", text: $name)
-                    TextField("Height (cm)", text: $heightText)
+                    TextField("Name", text: $userStore.name)
+                    TextField("Height (cm)", value: $userStore.height, format: .number)
                         .keyboardType(.numberPad)
-                    TextField("Weight (kg)", text: $weightText)
+                    TextField("Weight (kg)", value: $userStore.weight, format: .number)
                         .keyboardType(.numberPad)
-                    Picker("Experience Level", selection: $level) {
+                    Picker("Experience Level", selection: $userStore.level) {
                         ForEach(ExperienceLevel.allCases, id: \.self) { level in
                             Text(level.displayName).tag(level)
                         }
@@ -64,11 +51,18 @@ struct SettingsView: View {
                 
                 Button {
                     saveUser()
+                    dismiss()
                 } label: {
                     Text("Save")
                         .bold()
                 }
                 .disabled(!isValid())
+                .buttonStyle(.plain)
+                .frame(height: 64)
+                .frame(maxWidth: .infinity)
+                .background(.thinMaterial)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .padding()
                 
             }
             .navigationTitle("Settings")
@@ -76,7 +70,10 @@ struct SettingsView: View {
     }
     
     private func isValid () -> Bool {
-        return true
+        let nameValid = !userStore.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let heightValid = userStore.height > 0
+        let weightValid = userStore.weight > 0
+        return nameValid && heightValid && weightValid
     }
     
     private func saveUser() {
@@ -85,10 +82,5 @@ struct SettingsView: View {
 }
 
 #Preview {
-    SettingsView(user: User(
-        name: "Test",
-        weight: 70,
-        height: 180,
-        level: .beginner
-    ))
+    
 }

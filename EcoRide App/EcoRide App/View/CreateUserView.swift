@@ -9,73 +9,50 @@ import SwiftUI
 struct CreateUserView: View {
     
     @Environment(\.dismiss) var dismiss
-    
-    @AppStorage
-    
-    @State private var name = ""
-    @State private var weightText = ""
-    @State private var heightText = ""
-    @State private var level : ExperienceLevel = .beginner
+    @EnvironmentObject var userStore: UserStore
     
     var body: some View {
         NavigationStack {
             Form {
-                TextField("Name", text: $name)
-                TextField("Height", text: $heightText)
+                TextField("Name", text: $userStore.name)
+                TextField("Height", value: $userStore.height, format: .number)
                     .keyboardType(.numberPad)
-                TextField("Weight", text: $weightText)
+                TextField("Weight", value: $userStore.weight, format: .number)
                     .keyboardType(.numberPad)
-                Picker("Experience", selection: $level){
+                Picker("Experience", selection: $userStore.level){
                     ForEach(ExperienceLevel.allCases, id: \.self){ level in
-                        Text(level.DisplayName).tag(level)
+                        Text(level.displayName).tag(level)
                     }
                 }
                 
                 Button{
-                    saveUser()
+                    userStore.save()
+                    dismiss()
                 } label: {
                     Text("Save")
                         .bold()
                 }
                 .disabled(!isValid())
+                .buttonStyle(.plain)
+                .frame(height: 64)
+                .frame(maxWidth: .infinity)
+                .background(.thinMaterial)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .padding()
                 
             }
-            .navigationTitle("Create User")
+            .navigationTitle("Create A User")
         }
     }
     
     //MARK: - Helpers
     
     private func isValid() -> Bool {
-        if  name.isEmpty ||
-            heightText.isEmpty ||
-            weightText.isEmpty {
-            return false
-        }
-        return true
+        // Validate actual values, not Bindings
+        let nameValid = !userStore.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let heightValid = userStore.height > 0
+        let weightValid = userStore.weight > 0
+        return nameValid && heightValid && weightValid
     }
-    
-    
-    private func saveUser() {
-        guard
-            let weight = Int(weightText),
-            let height = Int(heightText)
-        else {
-            return
-        }
-            
-        let newUser = User(
-            name: name,
-            weight: weight,
-            height: height,
-            level: level
-            )
-        
-        context.insert(newUser)
-        try? context.save()
-        dismiss()
-    }
-    
-    
     
 }

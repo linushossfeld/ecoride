@@ -41,16 +41,15 @@ final class UserService {
     }
     
     func saveUser(_ profile: User) {
-        
         do {
-            let user = try JSONEncoder().encode(profile)
-            defaults.set(profile, forKey: userKey)
+            let data = try JSONEncoder().encode(profile)
+            defaults.set(data, forKey: userKey)
         } catch {
-            print("Failed to saver User: \(error)")
+            print("Failed to save User: \(error)")
         }
     }
-    
     func deleteUser(){
         defaults.removeObject(forKey: userKey)
     }
 }
+

@@ -13,6 +13,7 @@ final class UserStore: ObservableObject {
     @Published var weight: Int = 0
     @Published var height: Int = 0
     @Published var level: ExperienceLevel = .beginner
+    @Published private(set) var hasUser: Bool = false
     
     private let service: UserService
     
@@ -21,23 +22,18 @@ final class UserStore: ObservableObject {
         load()
     }
     
-    var hasUser: Bool {
-        service.hasUser
-    }
-    
     
     func load(){
-        guard let user = service.loadUser()
-        else {
+        if let user = service.loadUser() {
+            name = user.name
+            weight = user.weight
+            height = user.height
+            level = user.level
+            hasUser = true
+        } else {
+            hasUser = false
             print("Error loading from Storage")
-            return
         }
-        
-        name = user.name
-        weight = user.weight
-        height = user.height
-        level = user.level
-        
     }
     
     func makeProfile() -> User {
@@ -52,6 +48,7 @@ final class UserStore: ObservableObject {
     func save(){
         let user = makeProfile()
         service.saveUser(user)
+        hasUser = true
     }
     
     func deleteUser(){
@@ -60,5 +57,6 @@ final class UserStore: ObservableObject {
         weight = 0
         height = 0
         level = .beginner
+        hasUser = false
     }
 }
