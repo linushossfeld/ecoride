@@ -6,22 +6,33 @@
 //
 import SwiftUI
 import MapKit
+import CoreLocation
 
 struct MapView: View {
     @Binding var cameraPosition: MapCameraPosition
     @Binding var selectedPlaceCoordinate: CLLocationCoordinate2D?
-    var routePolyline: MKPolyline? = nil       // <--- muss so heißen
+    var routePolyline: MKPolyline? = nil
+    var isNavigating: Bool = false     // <--- muss so heißen
     @Namespace private var mapScope
+
+    @StateObject private var lh = LocationHeadingManager()
 
     var body: some View {
         ZStack(alignment: .topLeading) {
             Map(
                 position: $cameraPosition,
-                interactionModes: .all,
+                interactionModes: isNavigating ? [.pan, .zoom] : .all,
                 scope: mapScope
             ) {
-                // User-Position
-                UserAnnotation()
+                // User-Position als "Kompassnadel"
+                UserAnnotation(anchor: .center) {
+                    Image(systemName: "location.north.circle.fill")
+                        .font(.system(size: 28, weight: .semibold))
+                        .foregroundStyle(.blue)
+                        .shadow(radius: 2)
+                        // CLHeading dreht im Uhrzeigersinn, SwiftUI positiv gegen Uhrzeigersinn
+                        .rotationEffect(.degrees(-lh.headingDegrees))
+                }
 
                 // Marker fürs Ziel
                 if let coordinate = selectedPlaceCoordinate {
@@ -32,10 +43,12 @@ struct MapView: View {
                 if let polyline = routePolyline {
                     MapPolyline(polyline)
                         .stroke(.blue, lineWidth: 4)
-                        
                 }
             }
             .mapControls { }
+            .task {
+                lh.requestPermissionsAndStart()
+            }
 
             // Overlay-Controls (Kompass, Location-Button)
             VStack(spacing: 16) {

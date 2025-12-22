@@ -2,8 +2,6 @@
 //  LocationService.swift
 //  EcoRide App
 //
-//  Created by Linus on 21.11.25.
-//
 
 import Foundation
 import Combine
@@ -13,25 +11,43 @@ final class LocationService: NSObject, ObservableObject {
     private let manager = CLLocationManager()
 
     @Published var authorizationStatus: CLAuthorizationStatus
-    @Published var currentLocation: CLLocationCoordinate2D?
+    @Published var currentLocation: CLLocation?      // <- statt Coordinate
+    @Published var heading: CLHeading?
 
     override init() {
         self.authorizationStatus = .notDetermined
         super.init()
+
         manager.delegate = self
         authorizationStatus = manager.authorizationStatus
+
+        manager.desiredAccuracy = kCLLocationAccuracyBestForNavigation
+        manager.distanceFilter = 5
+        manager.activityType = .fitness
+        manager.pausesLocationUpdatesAutomatically = false
     }
 
     func requestWhenInUseAuthorization() {
         manager.requestWhenInUseAuthorization()
     }
 
+    func start() {
+        guard authorizationStatus == .authorizedWhenInUse || authorizationStatus == .authorizedAlways else { return }
+        manager.startUpdatingLocation()
+        manager.startUpdatingHeading()
+    }
+
+    func stop() {
+        manager.stopUpdatingLocation()
+        manager.stopUpdatingHeading()
+    }
+
     private func startUpdatingIfAuthorized() {
         switch authorizationStatus {
         case .authorizedWhenInUse, .authorizedAlways:
-            manager.startUpdatingLocation()
+            start()
         default:
-            manager.stopUpdatingLocation()
+            stop()
         }
     }
 }
@@ -48,7 +64,13 @@ extension LocationService: CLLocationManagerDelegate {
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let location = locations.last else { return }
         DispatchQueue.main.async { [weak self] in
-            self?.currentLocation = location.coordinate
+            self?.currentLocation = location
+        }
+    }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
+        DispatchQueue.main.async { [weak self] in
+            self?.heading = newHeading
         }
     }
 

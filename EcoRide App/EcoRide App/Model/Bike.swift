@@ -30,7 +30,7 @@ final class Bike {
 
     /// Automatische Berechnung der Kapazität in Wh.
     var batteryAmpH: Double {
-        Double(batteryCapacityWh/batteryVolt)
+        Double(batteryCapacityWh) / Double(batteryVolt)
     }
 
     // MARK: - Init
@@ -45,7 +45,7 @@ final class Bike {
 
         motorVolt: Int,
         motorWatt: Int,
-        torque: Int,
+        torque: Int, //nm
 
         batteryCapacityWh: Int,
         batteryVolt: Int

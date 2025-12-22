@@ -7,6 +7,12 @@ final class RoutePlannerService: ObservableObject {
 
     private let settingsStore: SettingsStore
 
+    private let overpassEndpoints: [URL] = [
+        URL(string: "https://overpass-api.de/api/interpreter")!,
+        URL(string: "https://overpass.kumi.systems/api/interpreter")!,
+        URL(string: "https://overpass.nchc.org.tw/api/interpreter")!
+    ]
+
     // OSM / Graph
     private let overpassAPI = OverpassAPI()
     private let graphBuilder = GraphBuilder()
@@ -92,14 +98,35 @@ final class RoutePlannerService: ObservableObject {
         print("Lade OSM-Daten für BoundingBox:",
               "N=\(bbox.north), S=\(bbox.south), E=\(bbox.east), W=\(bbox.west)")
 
-        let response = try await overpassAPI.fetchMapData(for: bbox)
-        let newGraph = graphBuilder.buildBikeGraph(from: response)
+        var lastError: Error?
 
-        print("Graph gebaut: \(newGraph.nodes.count) Nodes")
+        // pro Endpoint 2 Versuche mit Backoff
+        for endpoint in overpassEndpoints {
+            let api = OverpassAPI(baseURL: endpoint)
 
-        self.graph = newGraph
-        self.currentBBox = bbox
-        return newGraph
+            for attempt in 0..<2 {
+                do {
+                    let response = try await api.fetchMapData(for: bbox)
+                    let newGraph = graphBuilder.buildBikeGraph(from: response)
+
+                    print("Graph gebaut: \(newGraph.nodes.count) Nodes (endpoint: \(endpoint.host ?? ""))")
+
+                    self.graph = newGraph
+                    self.currentBBox = bbox
+                    return newGraph
+                } catch {
+                    lastError = error
+
+                    // kleines Backoff (z.B. 0.6s, dann 1.2s)
+                    let delayNs = UInt64(600_000_000 * (attempt == 0 ? 1 : 2))
+                    try? await Task.sleep(nanoseconds: delayNs)
+
+                    print("Overpass failed (endpoint: \(endpoint.host ?? "")) attempt \(attempt+1): \(error)")
+                }
+            }
+        }
+
+        throw lastError ?? OverpassError.unknownError
     }
 
     /// Erzeugt aus Start- und Zielkoordinate eine BoundingBox mit Puffer
@@ -107,26 +134,33 @@ final class RoutePlannerService: ObservableObject {
         around start: CLLocationCoordinate2D,
         and end: CLLocationCoordinate2D
     ) -> BoundingBox {
+        // Distanz grob (Meter)
+        let dist = CLLocation(latitude: start.latitude, longitude: start.longitude)
+            .distance(from: CLLocation(latitude: end.latitude, longitude: end.longitude))
+
+        // Margin: 20% der Distanz, mind. 800m, max. 5000m
+        let margin = min(5_000, max(800, dist * 0.2))
+
+        // Meter -> Grad (näherungsweise)
+        let metersPerDegLat = 111_000.0
+        let metersPerDegLon = 111_000.0 * cos(start.latitude * .pi / 180)
+
+        let padLat = margin / metersPerDegLat
+        let padLon = margin / metersPerDegLon
+
         let minLat = min(start.latitude, end.latitude)
         let maxLat = max(start.latitude, end.latitude)
         let minLon = min(start.longitude, end.longitude)
         let maxLon = max(start.longitude, end.longitude)
 
-        // Puffer in Grad (~0.05 ≈ ein paar km, je nach Breitengrad)
-        let padding = 0.05
-
-        let north = maxLat + padding
-        let south = minLat - padding
-        let east  = maxLon + padding
-        let west  = minLon - padding
-
         return BoundingBox(
-            north: north,
-            east: east,
-            south: south,
-            west: west
+            north: maxLat + padLat,
+            east:  maxLon + padLon,
+            south: minLat - padLat,
+            west:  minLon - padLon
         )
     }
+
 
     /// Prüft, ob outer die inner-BoundingBox komplett enthält (mit kleinem Sicherheitsabstand)
     private func bbox(_ outer: BoundingBox, fullyContains inner: BoundingBox) -> Bool {

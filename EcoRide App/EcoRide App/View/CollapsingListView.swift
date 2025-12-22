@@ -10,7 +10,6 @@ import SwiftData
 struct CollapsingListView: View {
     
     @Query private var bikes: [Bike]
-    @Query private var places: [Place]
     
     var body: some View {
             ScrollView (showsIndicators: false){
@@ -40,68 +39,6 @@ struct CollapsingListView: View {
                             .padding(.vertical, 8)
                         }
                     }
-                    
-                    ExpandableSection(title: "Saved Places"){
-                        ScrollView(showsIndicators: false){
-                            ForEach(places) {place in
-                                NavigationLink {
-                                    //TODO: PlaceView(place: place)
-                                } label: {
-                                    HStack (){
-                                        Text(place.name)
-                                            .bold()
-                                        Spacer()
-                                        Image(systemName: "mappin")
-                                            .font(.largeTitle)
-                                    }
-                                    .padding(.horizontal)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .frame(height: 75)
-                                    .background(.thinMaterial)
-                                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                                }
-                            }
-                        }
-                    }
-                    
-                    ExpandableSection(title: "Recent") {
-                        ScrollView(showsIndicators: false){
-                            ForEach(1...3, id: \.self) {i in //TODO: echte Liste von letzten Orten (max. 5 I guess)
-                                HStack (){
-                                    Text("\(i). Destination")
-                                        .bold()
-                                    Spacer()
-                                    Image(systemName: "clock")
-                                        .font(.largeTitle)
-                                }
-                                .padding(.horizontal)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .frame(height: 75)
-                                .background(.thinMaterial)
-                                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                            }
-                        }
-                    }
-                    
-                    ExpandableSection(title: "Statistics") {
-                        ScrollView(.horizontal, showsIndicators: false){
-                            HStack(spacing: 12) {
-                                ForEach(1...3, id: \.self) { i in
-                                    VStack (spacing: 8) {
-                                        Text("Stat \(i)")
-                                            .bold()
-                                        Image(systemName: "chart.bar")
-                                            .font(.largeTitle)
-                                    }
-                                    .frame(width: 200, height: 100)
-                                    .background(.thinMaterial)
-                                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                                }
-                            }
-                            .padding(.horizontal)
-                            .padding(.vertical, 8)
-                        }
-                    }
 
 
                 }
@@ -118,7 +55,7 @@ struct ExpandableSection<Content: View>: View {
 
     @State private var isExpanded: Bool
 
-    init(title: String, initiallyExpanded: Bool = false, @ViewBuilder content: () -> Content) {
+    init(title: String, initiallyExpanded: Bool = true, @ViewBuilder content: () -> Content) {
         self.title = title
         self.initiallyExpanded = initiallyExpanded
         self.content = content()

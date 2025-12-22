@@ -145,4 +145,12 @@ final class HomeViewService: ObservableObject {
         cameraPosition = MapCameraPosition.region(region)
     }
     
+    func clearRouteAndDestination() {
+        currentRoute = nil
+        selectedPlaceCoordinate = nil
+        // optional:
+        searchText = ""
+        cameraPosition = .userLocation(fallback: .automatic)
+    }
+    
 }

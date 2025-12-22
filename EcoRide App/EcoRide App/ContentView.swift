@@ -17,7 +17,6 @@ struct ContentView: View {
     
     @State private var showSettings = false
     @State private var showBikeOverview = false
-    @State private var showPlaceOverview = false
 
     var body: some View {
         NavigationStack {
@@ -25,16 +24,12 @@ struct ContentView: View {
             HomeView(
                 showSettings: $showSettings,
                 showBikeOverview: $showBikeOverview,
-                showPlaceOverview: $showPlaceOverview
             )
             .navigationDestination(isPresented: $showSettings) {
                 SettingsView()
             }
             .navigationDestination(isPresented: $showBikeOverview) {
                 BikeOverview()
-            }
-            .navigationDestination(isPresented: $showPlaceOverview) {
-                PlaceOverview()
             }
         }
     }

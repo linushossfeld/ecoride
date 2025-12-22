@@ -24,6 +24,6 @@ struct EcoRide_App: App {
                     .environmentObject(userStore)
             }
         }
-        .modelContainer(for: [Bike.self, Place.self])
+        .modelContainer(for: [Bike.self])
     }
 }

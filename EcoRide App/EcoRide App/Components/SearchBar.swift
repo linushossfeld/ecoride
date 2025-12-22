@@ -8,6 +8,7 @@ import SwiftUI
 
 struct SearchBar: View {
     @Binding var query: String
+    @StateObject var viewModel = HomeViewService()
     var placeholder: String = "Search for destination"
 
     /// Wird aufgerufen, sobald das Textfeld fokussiert wird
@@ -15,6 +16,8 @@ struct SearchBar: View {
     
     /// Wird aufgerufen, wenn der User die Suche „abschickt“ (Return/Enter)
     var onSubmit: (() -> Void)? = nil
+    
+    var onClear: (() -> Void)? = nil
 
     @FocusState private var isTextFieldFocused: Bool
     @Binding var isFocusedExternally: Bool
@@ -38,6 +41,7 @@ struct SearchBar: View {
             if !query.isEmpty {
                 Button {
                     query = ""
+                    viewModel.clearRouteAndDestination()
                 } label: {
                     Image(systemName: "xmark.circle").symbolRenderingMode(.palette)
                 }
